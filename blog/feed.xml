@@ -4,8 +4,15 @@
   <link href="https://www.burnerator.com/blog/"/>
   <link rel="self" href="https://www.burnerator.com/blog/feed.xml"/>
   <id>https://www.burnerator.com/blog/</id>
-  <updated>2026-11-18T00:00:00Z</updated>
+  <updated>2026-12-02T00:00:00Z</updated>
   <author><name>Burnerator</name></author>
+  <entry>
+    <title>From chatting with AI to the forge: ralph loops and independent judges</title>
+    <link href="https://www.burnerator.com/blog/2026-12-02-prompting-to-ralph-loops/"/>
+    <id>https://www.burnerator.com/blog/2026-12-02-prompting-to-ralph-loops/</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>Asking an AI for code in a chat deflates fast — the context gets muddy and the same agent that writes grades its own work. We walk through the jump to a "ralph loop" — a fresh apprentice each round — with an independent judge, and how, if you pay for several AIs, to run a council that decides by consensus.</summary>
+  </entry>
   <entry>
     <title>Does graphify save tokens? 280 sessions with Claude Code and Codex</title>
     <link href="https://www.burnerator.com/blog/2026-11-18-does-graphify-save-tokens/"/>
