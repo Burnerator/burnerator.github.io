@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.burnerator.com/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://www.burnerator.com/blog/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://www.burnerator.com/blog/2026-11-18-does-graphify-save-tokens/</loc>
@@ -15,5 +15,13 @@
   <url>
     <loc>https://www.burnerator.com/blog/2026-11-18-does-graphify-save-tokens/es/</loc>
     <lastmod>2026-11-18</lastmod>
+  </url>
+  <url>
+    <loc>https://www.burnerator.com/blog/2026-12-02-prompting-to-ralph-loops/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.burnerator.com/blog/2026-12-02-prompting-to-ralph-loops/es/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
 </urlset>

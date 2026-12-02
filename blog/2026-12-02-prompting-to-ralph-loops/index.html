@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>From chatting with AI to the forge: ralph loops and independent judges · Burnerator</title>
+  <meta name="description" content="Asking an AI for code in a chat deflates fast — the context gets muddy and the same agent that writes grades its own work. We walk through the jump to a &quot;ralph loop&quot; — a fresh apprentice each round — with an independent judge, and how, if you pay for several AIs, to run a council that decides by consensus.">
+  <meta property="og:title" content="From chatting with AI to the forge: ralph loops and independent judges · Burnerator">
+  <meta property="og:description" content="Asking an AI for code in a chat deflates fast — the context gets muddy and the same agent that writes grades its own work. We walk through the jump to a &quot;ralph loop&quot; — a fresh apprentice each round — with an independent judge, and how, if you pay for several AIs, to run a council that decides by consensus.">
+  <meta property="og:url" content="https://www.burnerator.com/blog/2026-12-02-prompting-to-ralph-loops/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://www.burnerator.com/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.burnerator.com/blog/2026-12-02-prompting-to-ralph-loops/">
+  <link rel="alternate" hreflang="en" href="https://www.burnerator.com/blog/2026-12-02-prompting-to-ralph-loops/">
+  <link rel="alternate" hreflang="es" href="https://www.burnerator.com/blog/2026-12-02-prompting-to-ralph-loops/es/">
+  <link rel="alternate" type="application/atom+xml" title="Burnerator blog" href="/blog/feed.xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/">
+      <img src="/assets/img/favicon-64.png" alt="" width="32" height="32">
+      <span>burnerator</span>
+    </a>
+    <nav>
+      <a href="/#what" data-i18n="nav.what">What</a>
+      <a href="/#projects" data-i18n="nav.projects">Projects</a>
+      <a href="/blog/" aria-current="page" data-i18n="nav.blog">Blog</a>
+      <a href="/#join" data-i18n="nav.join">Join</a>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="post">
+      <p class="kicker"><a href="/blog/">// The blacksmith&#x27;s logbook</a></p>
+      <h1>From chatting with AI to the forge: ralph loops and independent judges</h1>
+      <p class="post-meta">Published <time datetime="2026-12-02">2026-12-02</time> · 4 min read <a class="lang-link" href="/blog/2026-12-02-prompting-to-ralph-loops/es/" hreflang="es" lang="es">Leer en español</a></p>
+      <div class="post-tags" aria-label="Tags"><span class="tag">forge</span><span class="tag">ralph</span><span class="tag">agents</span><span class="tag">review</span><span class="tag">multi-model</span></div>
+      <div class="prose">
+<p><strong>Short version:</strong> &quot;chatting&quot; with an AI to build software works for a while, then deflates: the context gets muddy and the same agent that writes ends up saying its own code is fine. The alternative is a <strong>ralph loop</strong> — a <strong>fresh</strong> agent each round, carrying no accumulated bias, pushing toward &quot;done&quot; — with an <strong>independent judge</strong> (a different model) that approves or asks for changes. And if you pay for several subscriptions (Claude, OpenAI, Gemini, Copilot), you can run a <strong>council</strong>: each model reviews cold, and consensus decides. In our own forge, that council caught a security hole the writing agent was ready to ship.</p>
+<h2>What goes wrong with &quot;chatting&quot; to code</h2>
+<p>You paste an error, the AI suggests, you paste the next one, and on you go. At first it flies. But:</p>
+<ul>
+<li><strong>The context rots.</strong> The longer the conversation, the more noise the model drags along: it mixes old attempts, contradicts itself, &quot;remembers&quot; things that already changed.</li>
+<li><strong>Judge and defendant.</strong> The same agent that wrote the code is the one saying it's fine. It's biased: it knows what it <em>meant</em>, so it forgives itself.</li>
+<li><strong>You babysit.</strong> You end up reviewing every step by hand.</li>
+</ul>
+<h2>The ralph loop: a fresh apprentice each round</h2>
+<p>The idea (popularized as &quot;ralph&quot;) is simple: each iteration starts a <strong>fresh agent with no memory of previous rounds</strong>, a clear goal — &quot;make this pass the tests and the review&quot; — and the current state of the work. It takes its round, leaves the result, and &quot;dies.&quot; The next round is a different fresh agent.</p>
+<ul>
+<li><strong>The context doesn't rot:</strong> every round starts clean.</li>
+<li><strong>No bias builds up:</strong> nobody falls in love with their own code from three rounds ago.</li>
+</ul>
+<p>It converges better than an endless chat, because each round attacks the real state of the work, not the conversation.</p>
+<h2>The independent judge: the writer doesn't approve</h2>
+<p>The quality jump isn't just iterating; it's <strong>separating the writer from the judge</strong>. In the forge, the agent writes, and <strong>a different model</strong> reviews the diff cold and issues a verdict: approve, or changes. Two rules:</p>
+<ul>
+<li><strong>The judge is never the author</strong> and carries none of its context. It gets only the diff.</li>
+<li><strong>The judge doesn't decide the merge:</strong> it proposes; the human decides.</li>
+</ul>
+<p>Why does it matter? Because an independent judge sees what the author won't. In one of our rounds, the judge flagged that the security gate itself could be bypassed in a specific case; the writing agent was treating it as fine. The judge was right — so it didn't ship.</p>
+<h2>The multi-AI council: use your subscriptions</h2>
+<p>Here's the trick if you pay for several AIs. A single judge gets things wrong too — or gets stuck, finding ever-rarer edge cases without ever closing. The fix is a <strong>council</strong>. For the closing calls (&quot;is this done, or is something still missing?&quot;), you ask several models <strong>cold</strong> — each sees only the diff and the findings, none wrote the code — and <strong>consensus decides</strong>:</p>
+<ul>
+<li><strong>Claude</strong> (a brand-new instance, without the orchestrator's context),</li>
+<li><strong>Codex (OpenAI)</strong>, <strong>Gemini</strong>, and <strong>GitHub Copilot</strong>.</li>
+</ul>
+<p>Different models catch different things, and consensus <strong>breaks the single-judge loop</strong>: when three of four say &quot;fix this first,&quot; you fix it; when they say &quot;it's done, the rest are issues,&quot; you close. You run them through their <strong>CLIs</strong> on your subscriptions, so the cost is quota, not metered API.</p>
+<h2>Guardrails (don't do this without them)</h2>
+<ul>
+<li><strong>Never merge without a human.</strong> The loop and the council propose; you open the door.</li>
+<li><strong>A round cap.</strong> So you don't chase infinite edge cases: at the cap, you close, or you stop and write it down.</li>
+<li><strong>The judge, isolated from the code it reviews.</strong> If the judge runs the PR's own code, the PR can rig its own verdict. Trusted tools for the judge, the diff as data.</li>
+<li><strong>Nothing private to the cloud</strong>, and nothing sensitive in what gets published.</li>
+</ul>
+<h2>Getting started</h2>
+<p>The forge is our lab; what we learn there we take to <strong><a href="https://github.com/Burnerator/AI-dev-forge" rel="noopener">AI-dev-forge</a></strong>, an open template (work in progress) with the rules, <em>skills</em> and <em>gates</em> to set up this flow in your own project. Start small: one repo, the loop with a fresh agent per round, a judge from a different model, and you with the last word on the merge.</p>
+      </div>
+      <aside class="mascot-says" aria-label="The blacksmith says">
+        <img class="mascot mascot-sm" src="/assets/img/mascot-240.png" width="96" height="96" alt="">
+        <div class="bubble"><strong>The blacksmith says:</strong> One apprentice tires and tangles. Three fresh apprentices and a master who never touches the hammer — that&#x27;s a forge.</div>
+      </aside>
+      <p class="post-back"><a class="btn" href="/blog/">← All articles</a></p>
+    </article>
+  </main>
+  <footer class="foot">
+    <p><span class="p">$</span> <span data-i18n="foot.p">made with curiosity, coffee and a bit of AI</span> · <span class="motto-foot" data-i18n="foot.motto">testing AI, one hammer blow at a time</span> · <span>© Burnerator</span></p>
+    <p class="small"><a href="/blog/feed.xml">RSS / Atom</a></p>
+  </footer>
+</body>
+</html>

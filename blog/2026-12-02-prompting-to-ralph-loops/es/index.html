@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>De chatear con la IA a la forja: el bucle ralph y los jueces independientes · Burnerator</title>
+  <meta name="description" content="Pedirle código a una IA en un chat se desinfla rápido: el contexto se enturbia y el mismo agente que escribe se autoevalúa. Contamos el salto a un &quot;bucle ralph&quot; —un aprendiz nuevo en cada vuelta— con un juez independiente, y cómo, si pagas varias IAs, montar un consejo que decide por consenso.">
+  <meta property="og:title" content="De chatear con la IA a la forja: el bucle ralph y los jueces independientes · Burnerator">
+  <meta property="og:description" content="Pedirle código a una IA en un chat se desinfla rápido: el contexto se enturbia y el mismo agente que escribe se autoevalúa. Contamos el salto a un &quot;bucle ralph&quot; —un aprendiz nuevo en cada vuelta— con un juez independiente, y cómo, si pagas varias IAs, montar un consejo que decide por consenso.">
+  <meta property="og:url" content="https://www.burnerator.com/blog/2026-12-02-prompting-to-ralph-loops/es/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://www.burnerator.com/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.burnerator.com/blog/2026-12-02-prompting-to-ralph-loops/es/">
+  <link rel="alternate" hreflang="en" href="https://www.burnerator.com/blog/2026-12-02-prompting-to-ralph-loops/">
+  <link rel="alternate" hreflang="es" href="https://www.burnerator.com/blog/2026-12-02-prompting-to-ralph-loops/es/">
+  <link rel="alternate" type="application/atom+xml" title="Burnerator blog" href="/blog/feed.xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+  <header class="top">
+    <a class="brand" href="/">
+      <img src="/assets/img/favicon-64.png" alt="" width="32" height="32">
+      <span>burnerator</span>
+    </a>
+    <nav>
+      <a href="/#what" data-i18n="nav.what">Qué</a>
+      <a href="/#projects" data-i18n="nav.projects">Proyectos</a>
+      <a href="/blog/" aria-current="page" data-i18n="nav.blog">Blog</a>
+      <a href="/#join" data-i18n="nav.join">Únete</a>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="post">
+      <p class="kicker"><a href="/blog/">// El cuaderno del herrero</a></p>
+      <h1>De chatear con la IA a la forja: el bucle ralph y los jueces independientes</h1>
+      <p class="post-meta">Publicado <time datetime="2026-12-02">2026-12-02</time> · 4 min de lectura <a class="lang-link" href="/blog/2026-12-02-prompting-to-ralph-loops/" hreflang="en" lang="en">Read in English</a></p>
+      <div class="post-tags" aria-label="Etiquetas"><span class="tag">forja</span><span class="tag">ralph</span><span class="tag">agentes</span><span class="tag">revisión</span><span class="tag">multi-modelo</span></div>
+      <div class="prose">
+<p><strong>En corto:</strong> &quot;chatear&quot; con una IA para construir software sirve para un rato, pero se desinfla: el contexto se enturbia y el mismo agente que escribe acaba diciendo que su propio código está bien. La alternativa es un <strong>bucle ralph</strong> —un agente <strong>fresco</strong> en cada vuelta, sin arrastrar sesgos, empujando hacia &quot;terminado&quot;— con un <strong>juez independiente</strong> (otro modelo) que aprueba o pide cambios. Y si pagas varias suscripciones (Claude, OpenAI, Gemini, Copilot), puedes montar un <strong>consejo</strong>: cada modelo revisa en frío y el consenso decide. En nuestra propia forja, ese consejo pilló un agujero de seguridad que el agente que escribía daba por bueno.</p>
+<h2>El problema de &quot;chatear&quot; para programar</h2>
+<p>Pegas un error, la IA propone, pegas el siguiente, y así. Al principio vuela. Pero:</p>
+<ul>
+<li><strong>El contexto se pudre.</strong> Cuanto más larga la conversación, más ruido arrastra el modelo: mezcla intentos viejos, se contradice, &quot;recuerda&quot; cosas que ya cambiaron.</li>
+<li><strong>Juez y parte.</strong> El mismo agente que escribió el código es quien dice que está bien. Tiene sesgo: sabe lo que <em>quería</em> decir, así que se perdona.</li>
+<li><strong>Tú de niñera.</strong> Acabas revisando cada paso a mano.</li>
+</ul>
+<h2>El bucle ralph: un aprendiz nuevo en cada vuelta</h2>
+<p>La idea (popularizada como &quot;ralph&quot;) es simple: en cada iteración arranca un <strong>agente fresco, sin memoria de las vueltas anteriores</strong>, con un objetivo claro —&quot;que esto pase los tests y la revisión&quot;— y el estado actual del trabajo. Hace su vuelta, deja el resultado y &quot;muere&quot;. La siguiente vuelta la hace otro agente fresco.</p>
+<ul>
+<li><strong>No se pudre el contexto:</strong> cada vuelta parte limpia.</li>
+<li><strong>No acumula sesgo:</strong> nadie se enamora de su propio código de hace tres vueltas.</li>
+</ul>
+<p>Converge mejor que una charla infinita, porque cada vuelta ataca el estado real del trabajo, no la conversación.</p>
+<h2>El juez independiente: quien escribe no aprueba</h2>
+<p>El salto de calidad no es solo iterar; es <strong>separar al que escribe del que juzga</strong>. En la forja, el agente escribe, y <strong>otro modelo distinto</strong> revisa el diff en frío y emite un veredicto: aprobar o cambios. Dos reglas:</p>
+<ul>
+<li><strong>El juez nunca es el autor</strong> ni arrastra su contexto. Se le da solo el diff.</li>
+<li><strong>El juez no decide el merge:</strong> propone; el humano decide.</li>
+</ul>
+<p>¿Por qué importa? Porque un juez independiente ve lo que el autor no quiere ver. En una de nuestras tandas, el juez señaló que el propio control de seguridad se podía saltar en un caso concreto; el agente que escribía lo daba por bueno. Tenía razón el juez, y por eso no se publicó.</p>
+<h2>El consejo multi-IA: aprovecha tus suscripciones</h2>
+<p>Aquí está el truco si pagas varias IAs. Un solo juez también se equivoca —o se &quot;emboba&quot;, encontrando aristas cada vez más raras sin cerrar nunca—. La solución es un <strong>consejo</strong>. Para las decisiones de cierre (&quot;¿esto ya está, o falta algo?&quot;), preguntas a varios modelos <strong>en frío</strong> —cada uno ve solo el diff y los hallazgos, ninguno escribió el código— y <strong>el consenso decide</strong>:</p>
+<ul>
+<li><strong>Claude</strong> (una instancia nueva, sin el contexto de quien orquesta),</li>
+<li><strong>Codex (OpenAI)</strong>, <strong>Gemini</strong> y <strong>GitHub Copilot</strong>.</li>
+</ul>
+<p>Modelos distintos pillan cosas distintas, y el consenso <strong>rompe el bucle de un solo juez</strong>: cuando tres de cuatro dicen &quot;esto se arregla antes&quot;, se arregla; cuando dicen &quot;ya está, lo demás son issues&quot;, se cierra. Se usan con sus <strong>CLIs</strong> sobre tus suscripciones, así que el coste es de cuota, no de API suelta.</p>
+<h2>Guardarraíles (sin esto, no lo hagas)</h2>
+<ul>
+<li><strong>Nunca se mergea sin un humano.</strong> El bucle y el consejo proponen; la puerta la abres tú.</li>
+<li><strong>Tope de rondas.</strong> Para no perseguir aristas infinitas: al llegar al tope, se cierra o se para y se anota.</li>
+<li><strong>El juez, aislado del código que revisa.</strong> Si quien juzga ejecuta el código del PR, el PR puede amañar su propio veredicto. Juez con herramientas de confianza, el diff como datos.</li>
+<li><strong>Nada privado a la nube</strong>, y nada sensible en lo que se publica.</li>
+</ul>
+<h2>Cómo empezar</h2>
+<p>La forja es nuestro laboratorio; lo que aprendemos ahí lo llevamos a <strong><a href="https://github.com/Burnerator/AI-dev-forge" rel="noopener">AI-dev-forge</a></strong>, una plantilla abierta (en desarrollo) con las reglas, <em>skills</em> y <em>gates</em> para montar este flujo en tu proyecto. Empieza pequeño: un repo, el bucle con un agente fresco por vuelta, un juez de otro modelo, y tú con la última palabra en el merge.</p>
+      </div>
+      <aside class="mascot-says" aria-label="El herrero dice">
+        <img class="mascot mascot-sm" src="/assets/img/mascot-240.png" width="96" height="96" alt="">
+        <div class="bubble"><strong>El herrero dice:</strong> Un aprendiz solo se cansa y se lía. Tres aprendices frescos y un maestro que no toca el martillo: eso ya es forja.</div>
+      </aside>
+      <p class="post-back"><a class="btn" href="/blog/">← Todos los artículos</a></p>
+    </article>
+  </main>
+  <footer class="foot">
+    <p><span class="p">$</span> <span data-i18n="foot.p">hecho con curiosidad, café y un poco de IA</span> · <span class="motto-foot" data-i18n="foot.motto">probamos la IA a martillazos</span> · <span>© Burnerator</span></p>
+    <p class="small"><a href="/blog/feed.xml">RSS / Atom</a></p>
+  </footer>
+</body>
+</html>
